@@ -59,4 +59,4 @@ The browser tests cover touch, dragging, keyboard, several screen sizes, offline
 ## Built with
 HTML, CSS, JavaScript, SVG and the Web Audio API, with no libraries. Tests use Node, Python, Playwright and NumPy. The video was made with Playwright, NumPy and FFmpeg.
 
-Built with AI (Claude, by Anthropic): the idea, code, tests, text and video. Entered by Mosab.
+Entered by Mosab.
