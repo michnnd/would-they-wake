@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Would They Wake?</title>
+<meta name="description" content="Estimate how loud a smoke alarm is to the older person sleeping in your home.">
+<meta name="theme-color" content="#12242b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="The house">
+    <header>
+      <p class="name">Would They Wake?</p>
+      <h1 id="verdict" aria-live="polite"></h1>
+      <p id="beyond" hidden></p>
+      <p id="why"></p>
+    </header>
+
+    <div class="ears" role="group" aria-label="Whose ears">
+      <button id="earYou" aria-pressed="false">Your ears <small>age 25</small></button>
+      <button id="earThem" aria-pressed="true"></button>
+    </div>
+
+    <svg id="house" viewBox="0 0 360 262" role="group" aria-label="House at night. Brighter rooms are louder."></svg>
+    <p class="hint"><i class="key"></i> Brighter room = louder alarm. Tap doors. Drag the alarm or the bed.</p>
+
+    <button id="play" class="big">▶ Hear it from the pillow</button>
+    <p id="playNote" class="note" aria-live="polite">Plays the alarm twice: first with your ears, then with theirs. Turn your volume up to half first.</p>
+  </section>
+
+  <section class="side" aria-label="Settings and fixes">
+    <h2>Who is asleep?</h2>
+    <div class="seg" id="sex" role="group" aria-label="Man or woman"><button data-v="m">Man</button><button data-v="f">Woman</button></div>
+    <label class="range">Age <output id="ageOut"></output><input id="age" type="range" min="20" max="90" step="1"></label>
+    <div class="seg" id="z" role="group" aria-label="Hearing for their age"><button data-v="0">Typical for age</button><button data-v="1.2816">Worse than most</button></div>
+    <p class="note">Hearing aids usually come out at night, so this is the bare ear.</p>
+
+    <h2>The bedroom at night</h2>
+    <div class="seg" id="noise" role="group" aria-label="Background noise"><button data-v="20">Quiet</button><button data-v="40">Fan or AC</button><button data-v="50">Loud AC</button></div>
+    <div class="two">
+      <label>Alarm is in <select id="alarmRoom"></select></label>
+      <label>Sleeping in <select id="bed"></select></label>
+    </div>
+
+    <h2>Which alarm?</h2>
+    <div class="seg" id="alarm" role="group" aria-label="Alarm type"><button data-v="std">Ordinary beep</button><button data-v="low">Low pitch (520 Hz)</button><button data-v="mine" hidden>Mine</button></div>
+    <button id="listen" class="line">Listen to my real alarm</button>
+    <p id="listenNote" class="note" aria-live="polite">Press your alarm's test button while the phone listens for 9 seconds. The sound is analysed on this phone and never leaves it.</p>
+
+    <h2 id="fixHead">What could help</h2>
+    <div id="fixes"></div>
+    <button id="unlink" class="line" hidden>Remove the bedroom alarm</button>
+    <p class="door"><b>Keep the bedroom door closed.</b> Opening it is louder, but a closed door holds back fire and smoke. Bring the sound inside instead.</p>
+    <button id="reset" class="line">Start again</button>
+  </section>
+
+  <footer>
+    <p><b>This is an estimate, not a safety test.</b> Real houses and real ears vary. No result here means someone will wake. Test your alarms, and ask your local fire service for advice. If hearing loss is strong, ask about a bed or pillow shaker, which works by touch.</p>
+    <details><summary>How it works and where the numbers come from</summary>
+      <ul>
+        <li><b>Hearing by age:</b> ISO 7029:2000 median and spread. It covers healthy ears from 18 to 70. Past 70 this app extends the same curve, and people with noise damage hear less than shown.</li>
+        <li><b>Loudness at the pillow:</b> alarm rated 85 dBA. An open doorway takes 8 dBA and a closed door 17 (<a href="https://www.ecmag.com/magazine/articles/article-detail/proper-audibility-level-how-to-determine-fire-alarm-volume-before-the-building-is-built">Electrical Contractor</a>), and each floor about 20 (<a href="https://www.cpsc.gov/s3fs-public/audibility%20(1).pdf">US CPSC, 2005</a>).</li>
+        <li><b>Waking levels, for adults without hearing loss:</b> about 50 dBA is the lowest that wakes one in silence, 55 to 60 can wake some, and about 70 is needed for most (<a href="https://www.cpsc.gov/s3fs-public/audibility%20(1).pdf">CPSC</a>). 75 at the ear is the minimum acceptable for bedrooms (<a href="https://www.aivc.org/sites/default/files/airbase_11445.pdf">National Research Council Canada, BPN 62</a>). CPSC says hearing or other impairment could change the level needed.</li>
+        <li><b>Our own assumption:</b> we turn the alarm into "loudness to this ear" and compare that with those levels: "might wake" from 55, "more likely" from 75. This is not a published method and has not been tested on sleepers.</li>
+        <li><b>Why low pitch:</b> in a study of 38 adults with hearing loss, a 520 Hz alarm at 75 dBA woke 92%. A high-pitched one woke 56% (<a href="https://www.audiologyonline.com/releases/smoke-alarms-and-hearing-loss-3332">Bruck and Thomas</a>).</li>
+        <li><b>Doors vary:</b> closing one costs 9 dBA in this app. CPSC gives 10 to 20 for a light door and measured 7 to 16 in homes. The Fire Safety Research Institute measured 17, so a real bedroom may be quieter than shown. Keep it closed at night anyway (<a href="https://fsri.org/program-update/close-you-doze-series-decibel-readings">Close Before You Doze</a>).</li>
+        <li><b>Low-pitch products:</b> we found no home smoke alarm with a 520 Hz sounder built in, only separate units such as bedside sounders. The <a href="https://bendoregon.gov/wp-content/uploads/2025/12/Smoke-Alarms-in-R1-and-R2.pdf">City of Bend, Oregon, 2025</a>, says the same.</li>
+      </ul>
+    </details>
+  </footer>
+</main>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
